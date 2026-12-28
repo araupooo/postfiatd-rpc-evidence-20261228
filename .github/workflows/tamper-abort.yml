@@ -1,0 +1,17 @@
+name: tamper-abort
+on: [push, pull_request]
+jobs:
+  tamper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: One-byte tamper must fail manifest check
+        run: |
+          cp -r evidence/2026-12-27-rpc /tmp/tampered
+          printf 'x' >> /tmp/tampered/REPORT.md
+          cd /tmp/tampered
+          if sha256sum -c MANIFEST.sha256; then
+            echo "tamper not detected"; exit 1
+          else
+            echo "tamper detected as required"
+          fi

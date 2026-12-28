@@ -1,0 +1,32 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Harness rerun is byte-identical
+        run: |
+          python3 evidence/2026-12-27-rpc/harness/model.py /tmp/harness.json > /tmp/harness.log
+          diff evidence/2026-12-27-rpc/logs/harness.json /tmp/harness.json
+          diff evidence/2026-12-27-rpc/logs/harness.log /tmp/harness.log
+          grep -q "passed 56/56" /tmp/harness.log
+          grep -q "79f014eea03a59b02416ebe10eca579317cc5bbb0be4b77b8664dbcaf85dec07" /tmp/harness.log
+      - name: Manifest
+        run: cd evidence/2026-12-27-rpc && sha256sum -c MANIFEST.sha256
+      - name: Upstream pin
+        run: |
+          git clone --filter=blob:none https://github.com/postfiatorg/postfiatd /tmp/postfiatd
+          git -C /tmp/postfiatd checkout 0085a1ff885d6a446369cf73a4430f75af22be55
+          bash evidence/2026-12-27-rpc/scripts/verify-upstream-pin.sh /tmp/postfiatd
+      - name: Clean clone rerun
+        run: |
+          git clone . /tmp/clean-clone
+          cd /tmp/clean-clone
+          python3 evidence/2026-12-27-rpc/harness/model.py /tmp/clone.json > /tmp/clone.log
+          diff evidence/2026-12-27-rpc/logs/harness.json /tmp/clone.json
+          diff evidence/2026-12-27-rpc/logs/harness.log /tmp/clone.log
+          cd evidence/2026-12-27-rpc && sha256sum -c MANIFEST.sha256
