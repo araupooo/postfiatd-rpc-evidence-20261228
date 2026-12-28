@@ -1,0 +1,377 @@
+{
+  "checks": [
+    {
+      "got": 74,
+      "name": "table-total",
+      "pass": true,
+      "want": 74
+    },
+    {
+      "got": 74,
+      "name": "table-role-split",
+      "pass": true,
+      "want": 74
+    },
+    {
+      "got": 74,
+      "name": "table-condition-split",
+      "pass": true,
+      "want": 74
+    },
+    {
+      "got": "USER",
+      "name": "lookup-v1",
+      "pass": true,
+      "want": "USER"
+    },
+    {
+      "got": null,
+      "name": "lookup-v3-no-beta",
+      "pass": true,
+      "want": null
+    },
+    {
+      "got": "USER",
+      "name": "lookup-v3-beta",
+      "pass": true,
+      "want": "USER"
+    },
+    {
+      "got": null,
+      "name": "lookup-v4-beta",
+      "pass": true,
+      "want": null
+    },
+    {
+      "got": null,
+      "name": "lookup-ledger-header-v2",
+      "pass": true,
+      "want": null
+    },
+    {
+      "got": null,
+      "name": "lookup-unknown",
+      "pass": true,
+      "want": null
+    },
+    {
+      "got": "FORBID",
+      "name": "role-required-unknown-forbid",
+      "pass": true,
+      "want": "FORBID"
+    },
+    {
+      "got": "FORBID",
+      "name": "role-required-version-gated-forbid",
+      "pass": true,
+      "want": "FORBID"
+    },
+    {
+      "got": "ADMIN",
+      "name": "role-admin-net",
+      "pass": true,
+      "want": "ADMIN"
+    },
+    {
+      "got": "FORBID",
+      "name": "role-admin-required-outside",
+      "pass": true,
+      "want": "FORBID"
+    },
+    {
+      "got": "IDENTIFIED",
+      "name": "role-gateway-identified",
+      "pass": true,
+      "want": "IDENTIFIED"
+    },
+    {
+      "got": "PROXY",
+      "name": "role-gateway-proxy",
+      "pass": true,
+      "want": "PROXY"
+    },
+    {
+      "got": "GUEST",
+      "name": "role-guest",
+      "pass": true,
+      "want": "GUEST"
+    },
+    {
+      "got": "ADMIN",
+      "name": "pw-correct",
+      "pass": true,
+      "want": "ADMIN"
+    },
+    {
+      "got": "FORBID",
+      "name": "pw-wrong-forbids-admin",
+      "pass": true,
+      "want": "FORBID"
+    },
+    {
+      "got": false,
+      "name": "pw-nonstring",
+      "pass": true,
+      "want": false
+    },
+    {
+      "got": true,
+      "name": "ip-v4-in-net",
+      "pass": true,
+      "want": true
+    },
+    {
+      "got": true,
+      "name": "ip-v6-in-net",
+      "pass": true,
+      "want": true
+    },
+    {
+      "got": true,
+      "name": "unlimited-admin",
+      "pass": true,
+      "want": true
+    },
+    {
+      "got": true,
+      "name": "unlimited-identified",
+      "pass": true,
+      "want": true
+    },
+    {
+      "got": "inbound-proxy",
+      "name": "endpoint-proxy",
+      "pass": true,
+      "want": "inbound-proxy"
+    },
+    {
+      "got": "rpcTOO_BUSY",
+      "name": "fill-too-busy-first",
+      "pass": true,
+      "want": "rpcTOO_BUSY"
+    },
+    {
+      "got": "rpcSUCCESS",
+      "name": "fill-busy-boundary-500",
+      "pass": true,
+      "want": "rpcSUCCESS"
+    },
+    {
+      "got": "rpcSUCCESS",
+      "name": "fill-unlimited-skips-busy",
+      "pass": true,
+      "want": "rpcSUCCESS"
+    },
+    {
+      "got": "rpcCOMMAND_MISSING",
+      "name": "fill-missing",
+      "pass": true,
+      "want": "rpcCOMMAND_MISSING"
+    },
+    {
+      "got": "rpcUNKNOWN_COMMAND",
+      "name": "fill-mismatch",
+      "pass": true,
+      "want": "rpcUNKNOWN_COMMAND"
+    },
+    {
+      "got": "rpcSUCCESS",
+      "name": "fill-equal-command-method",
+      "pass": true,
+      "want": "rpcSUCCESS"
+    },
+    {
+      "got": "rpcUNKNOWN_COMMAND",
+      "name": "fill-unknown",
+      "pass": true,
+      "want": "rpcUNKNOWN_COMMAND"
+    },
+    {
+      "got": "rpcNO_PERMISSION",
+      "name": "fill-admin-no-permission",
+      "pass": true,
+      "want": "rpcNO_PERMISSION"
+    },
+    {
+      "got": "rpcSUCCESS",
+      "name": "fill-admin-ok",
+      "pass": true,
+      "want": "rpcSUCCESS"
+    },
+    {
+      "got": "rpcNO_PERMISSION",
+      "name": "fill-permission-before-condition",
+      "pass": true,
+      "want": "rpcNO_PERMISSION"
+    },
+    {
+      "got": "rpcSUCCESS",
+      "name": "cond-none-ignores-state",
+      "pass": true,
+      "want": "rpcSUCCESS"
+    },
+    {
+      "got": "rpcAMENDMENT_BLOCKED",
+      "name": "cond-amendment-first",
+      "pass": true,
+      "want": "rpcAMENDMENT_BLOCKED"
+    },
+    {
+      "got": "rpcEXPIRED_VALIDATOR_LIST",
+      "name": "cond-unl",
+      "pass": true,
+      "want": "rpcEXPIRED_VALIDATOR_LIST"
+    },
+    {
+      "got": "rpcNO_NETWORK",
+      "name": "cond-mode-v1",
+      "pass": true,
+      "want": "rpcNO_NETWORK"
+    },
+    {
+      "got": "rpcNOT_SYNCED",
+      "name": "cond-mode-v2",
+      "pass": true,
+      "want": "rpcNOT_SYNCED"
+    },
+    {
+      "got": "rpcNO_CURRENT",
+      "name": "cond-age-v1",
+      "pass": true,
+      "want": "rpcNO_CURRENT"
+    },
+    {
+      "got": "rpcSUCCESS",
+      "name": "cond-age-boundary",
+      "pass": true,
+      "want": "rpcSUCCESS"
+    },
+    {
+      "got": "rpcNOT_SYNCED",
+      "name": "cond-lag",
+      "pass": true,
+      "want": "rpcNOT_SYNCED"
+    },
+    {
+      "got": "rpcSUCCESS",
+      "name": "cond-lag-boundary",
+      "pass": true,
+      "want": "rpcSUCCESS"
+    },
+    {
+      "got": "rpcSUCCESS",
+      "name": "cond-standalone-skips-age-lag",
+      "pass": true,
+      "want": "rpcSUCCESS"
+    },
+    {
+      "got": "rpcNO_CLOSED",
+      "name": "cond-closed-v1",
+      "pass": true,
+      "want": "rpcNO_CLOSED"
+    },
+    {
+      "got": "rpcNOT_SYNCED",
+      "name": "cond-closed-v2",
+      "pass": true,
+      "want": "rpcNOT_SYNCED"
+    },
+    {
+      "got": "rpcNO_CLOSED",
+      "name": "cond-bit-not-specific",
+      "pass": true,
+      "want": "rpcNO_CLOSED"
+    },
+    {
+      "got": [
+        "rpcSUCCESS",
+        "feeReferenceRPC"
+      ],
+      "name": "do-success",
+      "pass": true,
+      "want": [
+        "rpcSUCCESS",
+        "feeReferenceRPC"
+      ]
+    },
+    {
+      "got": [
+        "rpcUNKNOWN_COMMAND",
+        "feeReferenceRPC"
+      ],
+      "name": "do-null-method",
+      "pass": true,
+      "want": [
+        "rpcUNKNOWN_COMMAND",
+        "feeReferenceRPC"
+      ]
+    },
+    {
+      "got": [
+        "rpcINTERNAL",
+        "feeExceptionRPC"
+      ],
+      "name": "do-exception",
+      "pass": true,
+      "want": [
+        "rpcINTERNAL",
+        "feeExceptionRPC"
+      ]
+    },
+    {
+      "got": [
+        "rpcINTERNAL",
+        "feeMediumRPC"
+      ],
+      "name": "do-exception-other-load",
+      "pass": true,
+      "want": [
+        "rpcINTERNAL",
+        "feeMediumRPC"
+      ]
+    },
+    {
+      "got": "203.0.113.7",
+      "name": "fwd-basic",
+      "pass": true,
+      "want": "203.0.113.7"
+    },
+    {
+      "got": "203.0.113.7",
+      "name": "fwd-quoted-port",
+      "pass": true,
+      "want": "203.0.113.7"
+    },
+    {
+      "got": "2001:db8::1",
+      "name": "fwd-ipv6-bracket",
+      "pass": true,
+      "want": "2001:db8::1"
+    },
+    {
+      "got": "203.0.113.7",
+      "name": "fwd-precedence",
+      "pass": true,
+      "want": "203.0.113.7"
+    },
+    {
+      "got": "198.51.100.9",
+      "name": "xff-first-entry",
+      "pass": true,
+      "want": "198.51.100.9"
+    }
+  ],
+  "executes_postfiatd": false,
+  "model": "synthetic-rpc-dispatch",
+  "passed": 56,
+  "table": {
+    "admin": 23,
+    "needs_closed_ledger": 1,
+    "needs_current_ledger": 8,
+    "needs_network_connection": 2,
+    "no_condition": 63,
+    "total": 74,
+    "user": 51
+  },
+  "total": 56
+}
