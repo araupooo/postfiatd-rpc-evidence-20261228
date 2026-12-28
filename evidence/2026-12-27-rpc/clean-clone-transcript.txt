@@ -1,0 +1,12 @@
+Clean-clone rerun record (2026-12-27)
+$ git clone <pack> clone-rpc
+$ cd clone-rpc
+$ python3 evidence/2026-12-27-rpc/harness/model.py /tmp/clone-rpc.json > /tmp/clone-rpc.log
+harness_exit=0
+$ diff evidence/2026-12-27-rpc/logs/harness.json /tmp/clone-rpc.json
+json_byte_identical
+$ diff evidence/2026-12-27-rpc/logs/harness.log /tmp/clone-rpc.log
+log_byte_identical
+passed 56/56
+sha256 79f014eea03a59b02416ebe10eca579317cc5bbb0be4b77b8664dbcaf85dec07
+synthetic model; does not execute postfiatd
